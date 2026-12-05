@@ -2,8 +2,8 @@
    1. Guarda la app para abrirla sin señal (siempre intenta traer la versión más nueva primero).
    2. Guarda la librería de gráficas y las fuentes para ver gráficas sin señal.
    3. Envía los registros pendientes en segundo plano cuando vuelve la señal (Background Sync en Android). */
-const CACHE = 'taca-v26';
-const ARCHIVOS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
+const CACHE = 'taca-v27';
+const ARCHIVOS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './img/portada-1.jpg', './img/portada-2.jpg', './img/portada-3.jpg'];
 const OPCIONALES = ['./chart.umd.js', 'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js'];
 const API_POR_DEFECTO = 'https://script.google.com/macros/s/AKfycbwIbnegW9MqqQ8S0y_06nCOdHvtf2rHyTRaovvJxlw58KXLXdji0sP3infV3nddNXbP/exec';
 
@@ -43,11 +43,27 @@ self.addEventListener('fetch', e => {
   }
 
   if (url.origin !== location.origin) return;
-  e.respondWith(
-    fetch(new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' }))   // revisa con GitHub si hay versión nueva cada vez que hay señal
-      .then(res => { const copia = res.clone(); caches.open(CACHE).then(c => c.put(req, copia)); return res; })
-      .catch(() => caches.match(req).then(r => r || caches.match('./index.html')))
-  );
+  // Fotos, íconos y librerías: se abren al instante de lo guardado y se actualizan por detrás
+  if (/\.(jpe?g|png|webp|svg|js)$/i.test(url.pathname) && !url.pathname.endsWith('/sw.js')) {
+    e.respondWith(caches.open(CACHE).then(async c => {
+      const guardado = await c.match(req, { ignoreSearch: true });
+      const red = fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r; }).catch(() => guardado);
+      return guardado || red;
+    }));
+    return;
+  }
+  // La app: revisa con GitHub si hay versión nueva, pero si la señal es mala (más de 4 s) abre la copia guardada
+  // y la versión nueva queda lista para la próxima vez.
+  e.respondWith(new Promise(resolver => {
+    let listo = false;
+    const usar = r => { if (!listo && r) { listo = true; resolver(r); } };
+    const guardada = () => caches.match(req, { ignoreSearch: true }).then(r => r || caches.match('./index.html'));
+    const red = fetch(new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' }))
+      .then(res => { if (res.ok) { const copia = res.clone(); caches.open(CACHE).then(c => c.put(req, copia)); } usar(res); })
+      .catch(() => guardada().then(r => usar(r || Response.error())));
+    const reloj = setTimeout(() => guardada().then(usar), 4000);
+    e.waitUntil(red.finally(() => clearTimeout(reloj)));
+  }));
 });
 
 /* ---------- Envío en segundo plano ---------- */
