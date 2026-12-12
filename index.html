@@ -1203,6 +1203,7 @@
       <div><span class="num" id="ghN">0</span><small>Lecturas cargadas</small></div>
     </div>
     <div class="grafica"><h2>Horas de vuelo por día</h2><div class="lienzo" style="height:230px"><canvas id="chGhDia"></canvas></div></div>
+    <div class="grafica"><h2 id="ghPilotoTit">Horas por piloto</h2><p class="sub" id="ghPilotoSub">Horas, vuelos y litros de cada piloto</p><div class="tipos-lista" id="ghPilotos"></div></div>
     <div class="dos-col">
       <div class="grafica"><h2>Horas por finca</h2><p class="sub">Lo que voló en cada finca</p><div class="lienzo" id="cajaGhFinca"><canvas id="chGhFinca"></canvas></div></div>
       <div class="grafica"><h2>Por tipo de aplicación</h2><p class="sub">Madurante, premadurante, bioestimulante y otras</p><div class="tipos-lista" id="ghTipos"></div></div>
@@ -2596,6 +2597,7 @@ function pintarHoroGeneral(hs) {
   barrasHorizontales('chGhLitros', 'cajaGhLitros', suma('drone', 'litros').sort((a, b) => b[1] - a[1]), v => fmt2(v) + ' L', css('--serie2'));
   barrasHorizontales('chGhFinca', 'cajaGhFinca', suma('fincas', 'horas').filter(x => x[0]).sort((a, b) => b[1] - a[1]), v => horaReloj(v), '#6f8cf0');
   pintarTiposHoro(hs);
+  pintarPilotosHoro(hs);
 }
 /* Resumen por tipo de aplicación (las lecturas viejas, de antes de unir el horómetro, salen como "Sin tipo") */
 const COLOR_TIPO = { MADURANTE: '#1aa3ad', PREMADURANTE: '#6f8cf0', BIOESTIMULANTE: '#3fb37f', 'SIN TIPO': '#8a9a9c' };
@@ -2608,6 +2610,20 @@ function pintarTiposHoro(hs) {
   $('ghTipos').innerHTML = Object.entries(m).sort((a, b) => b[1].h - a[1].h).map(([t, o]) => `<div class="tipo-fila">
     <div class="tipo-cab"><span class="tipo-pt" style="background:${COLOR_TIPO[t] || '#e0a030'}"></span><b>${esc(nombreTipo(t))}</b><small>${o.f.size} finca${o.f.size === 1 ? '' : 's'}</small></div>
     <div class="tipo-riel"><span style="width:${max ? o.h / max * 100 : 0}%;background:${COLOR_TIPO[t] || '#e0a030'}"></span></div>
+    <div class="tipo-num"><span><b>${horaReloj(o.h)}</b></span><span><b>${fmt2(o.v)}</b> vuelos</span><span><b>${fmt2(o.l)}</b> L</span></div></div>`).join('');
+}
+/* Horas por piloto: el administrador ve a todos; cada piloto ve solo las suyas */
+function pintarPilotosHoro(hs) {
+  const m = {};
+  hs.forEach(h => { const u = h.usuario || '—', o = m[u] = m[u] || { h: 0, v: 0, l: 0, n: 0, f: new Set(), d: new Set() }; o.h += Number(h.horas) || 0; o.v += Number(h.vuelos) || 0; o.l += Number(h.litros) || 0; o.n++; if (h.fincas) o.f.add(h.fincas); o.d.add(h.fecha); });
+  const lista = Object.entries(m).sort((a, b) => b[1].h - a[1].h);
+  const propio = !sesion.admin || lista.length === 1;
+  $('ghPilotoTit').textContent = propio ? 'Mis horas de vuelo' : 'Horas por piloto';
+  $('ghPilotoSub').textContent = propio ? 'Su total en las fechas elegidas' : 'Horas, vuelos y litros de cada piloto';
+  const max = Math.max(...lista.map(x => x[1].h), 0);
+  $('ghPilotos').innerHTML = lista.map(([u, o], i) => `<div class="tipo-fila">
+    <div class="tipo-cab"><span class="tipo-pt" style="background:${i ? '#6f8cf0' : '#1aa3ad'}"></span><b>${esc(u)}</b><small>${o.f.size} finca${o.f.size === 1 ? '' : 's'} · ${o.d.size} día${o.d.size === 1 ? '' : 's'}</small></div>
+    <div class="tipo-riel"><span style="width:${max ? o.h / max * 100 : 0}%;background:${i ? '#6f8cf0' : '#1aa3ad'}"></span></div>
     <div class="tipo-num"><span><b>${horaReloj(o.h)}</b></span><span><b>${fmt2(o.v)}</b> vuelos</span><span><b>${fmt2(o.l)}</b> L</span></div></div>`).join('');
 }
 $('gReintentar').onclick = () => cargarGeneral();
