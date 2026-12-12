@@ -282,6 +282,37 @@
   /* Bien / Regular / Mal con colores que se distinguen de un vistazo */
   .tri button[aria-pressed=true][data-v=Mal] { background: #c2412d !important; border-color: #c2412d !important; color: #fff !important; }
   .tri button[aria-pressed=true][data-v=Regular] { background: #f2b632 !important; border-color: #f2b632 !important; color: #3a2600 !important; }
+  .tipo-aplic .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tipo-aplic .chip[aria-pressed=true] { background: linear-gradient(180deg, #1aa3ad, #0f7a83); border-color: transparent; color: #fff; }
+  .vuelos-reg { margin: 4px 0 18px; padding: 14px; border-radius: 16px; border: 1.5px solid rgba(79,209,220,.45);
+    background: linear-gradient(160deg, rgba(13,58,64,.10), rgba(7,34,38,.04)); }
+  .vr-titulo { display: flex; gap: 12px; align-items: center; margin-bottom: 6px; }
+  .vr-titulo b { display: block; font-size: 1.05rem; }
+  .vr-titulo small { display: block; color: var(--gris); font-size: .82rem; line-height: 1.3; }
+  .vr-ico { flex: none; width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: linear-gradient(180deg, #1aa3ad, #0f7a83); color: #fff; }
+  .vr-ico svg { width: 22px; height: 22px; }
+  .vr-fila { display: grid; grid-template-columns: 70px 1fr 1fr; gap: 10px; align-items: end; padding: 10px 0; border-bottom: 1px dashed var(--linea); }
+  .vr-fila b { align-self: center; color: var(--azul-texto); }
+  .vr-fila label span { display: block; font-size: .78rem; color: var(--gris); margin-bottom: 4px; }
+  .vr-fila input { width: 100%; min-height: 46px; }
+  .vr-total { margin: 10px 0 0; display: block !important; }
+  .vr-total .num { display: block; font-size: 1.25rem !important; margin-top: 2px; }
+  .vr-vacio { margin: 8px 0 0; }
+  .mini-kpi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 6px 0 14px; }
+  .mini-kpi > div { padding: 10px; border-radius: 12px; background: var(--papel-2); border: 1px solid var(--linea); }
+  .mini-kpi b { display: block; font-size: 1.25rem; color: var(--azul-texto); font-variant-numeric: tabular-nums; }
+  .mini-kpi small { color: var(--gris); font-size: .78rem; }
+  .sub-t { font-size: .95rem; margin: 14px 0 6px; color: var(--tinta); }
+  .tipo-fila { padding: 10px 0; border-bottom: 1px solid var(--linea); }
+  .tipo-fila:last-child { border-bottom: 0; }
+  .tipo-cab { display: flex; align-items: center; gap: 8px; }
+  .tipo-cab small { margin-left: auto; color: var(--gris); }
+  .tipo-pt { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+  .tipo-riel { height: 8px; margin: 8px 0; border-radius: 5px; background: var(--papel-2); overflow: hidden; }
+  .tipo-riel span { display: block; height: 100%; border-radius: 5px; }
+  .tipo-num { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; font-size: .85rem; color: var(--gris); }
+  .tipo-num b { color: var(--tinta); font-variant-numeric: tabular-nums; }
+  .tipo-badge { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; padding: 2px 8px; border-radius: 999px; font-size: .74rem; font-weight: 700; color: #fff; background: var(--c); white-space: nowrap; }
   .aviso-borrador { display: flex; align-items: center; gap: 12px; justify-content: space-between; margin-bottom: 16px; padding: 12px 14px; border-radius: 14px;
     background: linear-gradient(135deg, #0d3a40, #072226); border: 1.5px solid rgba(79,209,220,.55); color: #e8f4f5; animation: entrar-suave .35s ease; }
   .aviso-borrador b { display: block; color: #8ff0f7; }
@@ -829,11 +860,27 @@
     <label class="campo"><span>Finca</span>
       <div class="auto"><input type="text" id="fFinca" class="mayus finca-auto" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false">
       <ul class="sugerencias" role="listbox" hidden></ul></div></label>
+    <div class="campo tipo-aplic">
+      <span class="campo-titulo">Tipo de aplicación</span>
+      <div class="chips" id="fTipo">
+        <button type="button" class="chip" aria-pressed="false" data-tipo="MADURANTE">Madurante</button>
+        <button type="button" class="chip" aria-pressed="false" data-tipo="PREMADURANTE">Premadurante</button>
+        <button type="button" class="chip" aria-pressed="false" data-tipo="BIOESTIMULANTE">Bioestimulante</button>
+        <button type="button" class="chip" aria-pressed="false" data-tipo="OTRA">Otra</button>
+      </div>
+      <input type="text" id="fTipoOtro" class="mayus" placeholder="Escriba el tipo de aplicación (ej. herbicida, foliar)" hidden style="margin-top:8px">
+    </div>
     <div class="fila2">
       <label class="campo"><span>Litros por ha trabajados</span><input type="text" id="fLitros" inputmode="decimal" placeholder="0.00"></label>
       <label class="campo"><span>Hectáreas aplicadas</span><input type="text" id="fHa" inputmode="decimal" placeholder="0.00"></label>
     </div>
     <div class="calculo"><span>Ha-Quetzales</span><span class="num" id="fQ">Q 0.00</span></div>
+    <div class="vuelos-reg" id="fVuelosCampo" hidden>
+      <div class="vr-titulo"><span class="vr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M10 2h4"/></svg></span>
+        <div><b>Horas de vuelo en esta finca</b><small>Por cada drone que usó aquí. Se suman a su horómetro del día.</small></div></div>
+      <div id="fVuelos"></div>
+      <div class="calculo vr-total" id="fVuelosTotal"></div>
+    </div>
     <label class="campo"><span>Observaciones <span class="opcional">(opcional)</span></span><textarea id="fObs"></textarea></label>
     <p class="error-txt" id="regError" role="alert"></p>
     <button class="btn negro" type="submit" id="btnSincronizar">Sincronizar datos</button>
@@ -1144,6 +1191,14 @@
     <div class="dos-col">
       <div class="grafica"><h2>Hectáreas por finca</h2><p class="sub" id="subFinca"></p><div class="lienzo" id="cajaFinca"><canvas id="chFinca"></canvas></div></div>
       <div class="grafica"><h2 id="tituloLabor">Hectáreas por labor</h2><p class="sub">Participación de cada labor en el periodo</p><div class="lienzo" style="height:300px"><canvas id="chLabor"></canvas></div></div>
+    </div>
+    <div class="grafica" id="gVuelosCaja" hidden>
+      <h2>Horas de vuelo</h2><p class="sub">Lo que anotaron los pilotos en cada registro, por finca y por tipo de aplicación</p>
+      <div class="mini-kpi"><div><b id="gvH">0</b><small>Horas de vuelo</small></div><div><b id="gvV">0</b><small>Vuelos</small></div><div><b id="gvHaH">0</b><small>Ha por hora</small></div></div>
+      <h3 class="sub-t">Horas por finca</h3>
+      <div class="lienzo" id="cajaVFinca"><canvas id="chVFinca"></canvas></div>
+      <h3 class="sub-t">Por tipo de aplicación</h3>
+      <div class="tipos-lista" id="gvTipos"></div>
     </div>
     <div class="grafica solo-admin"><h2>Hectáreas por colaborador</h2><p class="sub">Ordenado de mayor a menor</p><div class="lienzo" id="cajaUsuario"><canvas id="chUsuario"></canvas></div></div>
     <div class="grafica"><div class="barra" style="margin-bottom:6px"><h2>Detalle por finca y labor</h2>
@@ -2269,6 +2324,51 @@ function reducirImagenVieja(file, max, calidad) {
   });
 }
 
+/* Tipo de aplicación: Madurante, Premadurante, Bioestimulante u otra que se escribe */
+let tipoAplic = '';
+$('fTipo').querySelectorAll('[data-tipo]').forEach(b => b.onclick = () => {
+  tipoAplic = tipoAplic === b.dataset.tipo ? '' : b.dataset.tipo;
+  $('fTipo').querySelectorAll('[data-tipo]').forEach(x => x.setAttribute('aria-pressed', x.dataset.tipo === tipoAplic));
+  $('fTipoOtro').hidden = tipoAplic !== 'OTRA'; if (tipoAplic === 'OTRA') $('fTipoOtro').focus();
+});
+const leerTipoAplic = () => tipoAplic === 'OTRA' ? $('fTipoOtro').value.trim().toUpperCase() : tipoAplic;
+
+/* Horas de vuelo por finca (solo pilotos): vuelos y horas de cada drone elegido en este registro */
+let vuelosReg = {};
+function pintarVuelosReg() {
+  const caja = $('fVuelosCampo'); caja.hidden = !esPiloto(); if (caja.hidden) return;
+  const cont = $('fVuelos');
+  cont.querySelectorAll('input[data-vd]').forEach(i => { (vuelosReg[i.dataset.vd] = vuelosReg[i.dataset.vd] || {})[i.dataset.vk] = i.value; });
+  if (!seleccionDrones.size) { cont.innerHTML = '<p class="ayuda vr-vacio">Elija arriba el drone o drones que usó en esta finca.</p>'; totalVuelosReg(); return; }
+  cont.innerHTML = [...seleccionDrones].map(n => {
+    const v = vuelosReg[n] || {};
+    return `<div class="vr-fila"><b>${esc(n)}</b>
+      <label><span>Vuelos</span><input type="text" inputmode="numeric" data-vd="${esc(n)}" data-vk="vuelos" value="${esc(v.vuelos || '')}" placeholder="0"></label>
+      <label><span>Horas de vuelo</span><input type="text" inputmode="decimal" data-vd="${esc(n)}" data-vk="horas" value="${esc(v.horas || '')}" placeholder="0.00"></label></div>`;
+  }).join('');
+  cont.querySelectorAll('input').forEach(i => i.addEventListener('input', totalVuelosReg));
+  totalVuelosReg();
+}
+function leerVuelosReg() {
+  return [...seleccionDrones].map(n => {
+    const g = k => { const i = $('fVuelos').querySelector(`input[data-vd="${CSS.escape(n)}"][data-vk="${k}"]`); return i ? parseFloat(i.value) || 0 : 0; };
+    return { drone: n, vuelos: g('vuelos'), horas: g('horas') };
+  });
+}
+function totalVuelosReg() {
+  const l = leerVuelosReg(), v = l.reduce((a, x) => a + x.vuelos, 0), h = l.reduce((a, x) => a + x.horas, 0), haN = parseFloat($('fHa').value) || 0;
+  $('fVuelosTotal').innerHTML = `<span>Total en esta finca</span><span class="num">${v} vuelos · ${fmt2(h)} h${h && haN ? ` · ${fmt2(haN / h)} ha/h` : ''}</span>`;
+}
+const _pintarParametros = pintarParametros;
+pintarParametros = function () { _pintarParametros(); pintarVuelosReg(); };
+const _prepararRegistro = prepararRegistro;
+prepararRegistro = function () {
+  vuelosReg = {}; tipoAplic = ''; $('fTipoOtro').hidden = true;
+  $('fTipo').querySelectorAll('[data-tipo]').forEach(x => x.setAttribute('aria-pressed', 'false'));
+  _prepararRegistro(); pintarVuelosReg();
+};
+$('fHa').addEventListener('input', totalVuelosReg);
+
 $('formRegistro').onsubmit = async e => {
   e.preventDefault();
   const err = $('regError'); err.textContent = '';
@@ -2288,12 +2388,16 @@ $('formRegistro').onsubmit = async e => {
     return p;
   });
   if (parametros.some(p => CAMPOS_P.some(([k]) => p[k] === ''))) faltan.push('parámetros del drone');
+  if (!leerTipoAplic()) faltan.push('tipo de aplicación');
+  const vuelos = esPiloto() ? leerVuelosReg() : [];
+  if (esPiloto() && vuelos.some(v => !v.horas)) faltan.push('horas de vuelo');
   if (faltan.length) return faltaDato(err, faltan);
 
   const guardado = await encolar({ accion: 'guardar', id: nuevoId(), fecha: leerFecha('fFecha'), usuario: sesion.usuario, token: sesion.token,
     labor: $('fLabor').value, camion: $('fCamion').value, drones: [...seleccionDrones], parametros,
     finca: $('fFinca').value.trim().toUpperCase(), litros: parseFloat(litTxt).toFixed(2), hectareas: parseFloat(haTxt).toFixed(2),
-    supervisor: sup.supervisor, empresaSupervisor: sup.empresa, observaciones: $('fObs').value.trim() });
+    supervisor: sup.supervisor, empresaSupervisor: sup.empresa, observaciones: $('fObs').value.trim(),
+    tipoAplicacion: leerTipoAplic(), vuelos, horasVuelo: +vuelos.reduce((a, v) => a + v.horas, 0).toFixed(2), numVuelos: vuelos.reduce((a, v) => a + v.vuelos, 0) });
   if (!guardado) return;
   $('formRegistro').reset(); seleccionDrones.clear(); paramsManual = {}; pintarDrones(); pintarParametros();
   $('laborDesc').textContent = ''; $('fQ').textContent = 'Q 0.00';
@@ -2514,6 +2618,29 @@ function pintarGeneral() {
   pintarDetalle(filas, adm);
   if (!window.Chart) { avisar('No cargó la librería de gráficas; revise la conexión.', true); return; }
   dibujarGraficas(filas, adm);
+  pintarVuelosGeneral(filas);
+}
+/* Horas de vuelo en General: totales, horas por finca y resumen por tipo de aplicación */
+const COLOR_TIPO = { MADURANTE: '#1aa3ad', PREMADURANTE: '#6f8cf0', BIOESTIMULANTE: '#3fb37f' };
+function pintarVuelosGeneral(filas) {
+  const con = filas.filter(r => (r.horasVuelo || 0) > 0);
+  $('gVuelosCaja').hidden = !(esPiloto() || sesion.admin) || !con.length;
+  if ($('gVuelosCaja').hidden) return;
+  const h = con.reduce((a, r) => a + r.horasVuelo, 0), v = con.reduce((a, r) => a + (r.numVuelos || 0), 0), haC = con.reduce((a, r) => a + r.ha, 0);
+  $('gvH').textContent = fmt2(h) + ' h'; $('gvV').textContent = v; $('gvHaH').textContent = h ? fmt2(haC / h) : '—';
+  const porFinca = {}; con.forEach(r => porFinca[r.finca] = (porFinca[r.finca] || 0) + r.horasVuelo);
+  const pares = Object.entries(porFinca).sort((a, b) => b[1] - a[1]);
+  if (window.Chart) barrasHorizontales('chVFinca', 'cajaVFinca', pares, x => fmt2(x) + ' h', '#6f8cf0');
+  const porTipo = {};
+  filas.forEach(r => { const t = r.tipo || 'SIN TIPO'; const o = porTipo[t] = porTipo[t] || { ha: 0, h: 0, v: 0, n: 0 }; o.ha += r.ha; o.h += r.horasVuelo || 0; o.v += r.numVuelos || 0; o.n++; });
+  const maxHa = Math.max(...Object.values(porTipo).map(o => o.ha));
+  $('gvTipos').innerHTML = Object.entries(porTipo).sort((a, b) => b[1].ha - a[1].ha).map(([t, o]) => {
+    const col = COLOR_TIPO[t] || (t === 'SIN TIPO' ? '#8a9a9c' : '#e0a030');
+    return `<div class="tipo-fila"><div class="tipo-cab"><span class="tipo-pt" style="background:${col}"></span><b>${esc(t.charAt(0) + t.slice(1).toLowerCase())}</b>
+      <small>${o.n} registro${o.n > 1 ? 's' : ''}</small></div>
+      <div class="tipo-riel"><span style="width:${maxHa ? o.ha / maxHa * 100 : 0}%;background:${col}"></span></div>
+      <div class="tipo-num"><span><b>${ha(o.ha)}</b> ha</span><span><b>${fmt2(o.h)}</b> h</span><span><b>${o.v}</b> vuelos</span><span><b>${o.h ? fmt2(o.ha / o.h) : '—'}</b> ha/h</span></div></div>`;
+  }).join('');
 }
 
 
@@ -2570,11 +2697,11 @@ function pintarBarraPermiso(barra, estado, alCambiar) {
 function pintarDetalle(filas, adm) {
   const puede = adm || permisoEd.on;
   pintarBarraPermiso($('permisoBarra'), permisoEd);
-  $('gCabeza').innerHTML = `<tr><th>Finca y fecha</th><th>Labor</th><th>Piloto</th><th>Camión</th><th>Drones</th><th class="n">Hectáreas</th><th class="n">Ha-Quetzales</th>${puede ? '<th></th>' : ''}</tr>`;
+  $('gCabeza').innerHTML = `<tr><th>Finca y fecha</th><th>Labor</th><th>Tipo</th><th>Piloto</th><th>Camión</th><th>Drones</th><th class="n">Vuelo</th><th class="n">Hectáreas</th><th class="n">Ha-Quetzales</th>${puede ? '<th></th>' : ''}</tr>`;
   const orden = filas.slice().sort((a, b) => b.fecha.localeCompare(a.fecha) || a.finca.localeCompare(b.finca));
-  $('gTabla').innerHTML = orden.map(r => `<tr><td class="reg"><b>${esc(r.finca)}</b><small>${fechaLarga(r.fecha)}${adm ? ' · ' + esc(r.usuario) : ''}</small></td><td>${esc(r.labor)}</td>
+  $('gTabla').innerHTML = orden.map(r => `<tr><td class="reg"><b>${esc(r.finca)}</b><small>${fechaLarga(r.fecha)}${adm ? ' · ' + esc(r.usuario) : ''}</small></td><td>${esc(r.labor)}</td><td>${r.tipo ? `<span class="tipo-badge" style="--c:${COLOR_TIPO[r.tipo] || '#e0a030'}">${esc(r.tipo.charAt(0) + r.tipo.slice(1).toLowerCase())}</span>` : '<small>—</small>'}</td>
     <td class="envolver">${r.piloto ? esc(r.piloto) : '<small>—</small>'}</td><td>${esc(r.camion || '—')}</td><td class="envolver">${r.drones ? conCortes(r.drones.replace(/,\s*/g, ', ')) : '—'}</td>
-    <td class="n">${ha(r.ha)}</td><td class="n">${q(r.quetzales || 0)}</td>${puede ? `<td><button type="button" class="btn-editar" data-fila="${r.fila}">Editar</button></td>` : ''}</tr>`).join('');
+    <td class="n">${r.horasVuelo ? fmt2(r.horasVuelo) + ' h' + (r.numVuelos ? `<br><small>${r.numVuelos} vuelos</small>` : '') : '<small>—</small>'}</td><td class="n">${ha(r.ha)}</td><td class="n">${q(r.quetzales || 0)}</td>${puede ? `<td><button type="button" class="btn-editar" data-fila="${r.fila}">Editar</button></td>` : ''}</tr>`).join('');
   $('gTabla').querySelectorAll('[data-fila]').forEach(b => b.onclick = () => abrirEditor(datosGeneral.find(r => r.fila == b.dataset.fila)));
 }
 
@@ -3829,6 +3956,20 @@ window.addEventListener('appinstalled', () => { $('btnInstalar').hidden = true; 
     tb.querySelectorAll('tr').forEach(tr => [...tr.children].forEach((td, k) => { if (!td.hasAttribute('colspan')) td.dataset.label = ths[k] || ''; }));
   };
   document.querySelectorAll('.tabla-envoltura tbody').forEach(tb => { etiquetar(tb); new MutationObserver(() => etiquetar(tb)).observe(tb, { childList: true }); });
+})();
+
+/* VISTA PREVIA: no se manda nada al servidor desde Nuevo registro */
+(() => {
+  const f = $('formRegistro'), original = f.onsubmit;
+  const banda = document.createElement('div'); banda.className = 'aviso-info'; banda.style.cssText = 'background:#fff4d6;border-color:#f2b632;color:#5a3d00';
+  banda.textContent = 'VISTA PREVIA: puede llenar el registro para ver cómo funciona, pero no se guarda.'; f.prepend(banda);
+  window.encolarReal = encolar;
+  encolar = async reg => {
+    if (reg.accion !== 'guardar') return encolarReal(reg);
+    const v = (reg.vuelos || []).map(x => `${x.drone}: ${x.vuelos} vuelos, ${fmt2(x.horas)} h`).join(' · ');
+    avisar(`Vista previa (no se guardó): ${reg.finca} · ${reg.tipoAplicacion} · ${reg.hectareas} ha${v ? ' · ' + v : ''}`);
+    return false;
+  };
 })();
 </script>
 </body>
