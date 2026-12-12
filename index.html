@@ -281,6 +281,30 @@
   /* Bien / Regular / Mal con colores que se distinguen de un vistazo */
   .tri button[aria-pressed=true][data-v=Mal] { background: #c2412d !important; border-color: #c2412d !important; color: #fff !important; }
   .tri button[aria-pressed=true][data-v=Regular] { background: #f2b632 !important; border-color: #f2b632 !important; color: #3a2600 !important; }
+  .tipo-aplic .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tipo-aplic .chip[aria-pressed=true] { background: linear-gradient(180deg, #1aa3ad, #0f7a83); border-color: transparent; color: #fff; }
+  .vuelos-reg { margin: 4px 0 18px; padding: 14px; border-radius: 16px; border: 1.5px solid rgba(79,209,220,.45);
+    background: linear-gradient(160deg, rgba(13,58,64,.10), rgba(7,34,38,.04)); }
+  .vuelos-reg .param { background: var(--papel); }
+  .vr-titulo { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
+  .vr-titulo b { display: block; font-size: 1.05rem; }
+  .vr-titulo small { display: block; color: var(--gris); font-size: .82rem; line-height: 1.3; }
+  .vr-ico { flex: none; width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: linear-gradient(180deg, #1aa3ad, #0f7a83); color: #fff; }
+  .vr-ico svg { width: 22px; height: 22px; }
+  .vr-total { margin: 4px 0 10px; display: block !important; }
+  .vr-total .num { display: block; font-size: 1.2rem !important; margin-top: 2px; }
+  .vr-vacio { margin: 4px 0 8px; }
+  .tipo-fila { padding: 10px 0; border-bottom: 1px solid var(--linea); }
+  .tipo-fila:last-child { border-bottom: 0; }
+  .tipo-cab { display: flex; align-items: center; gap: 8px; }
+  .tipo-cab small { margin-left: auto; color: var(--gris); }
+  .tipo-pt { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+  .tipo-riel { height: 8px; margin: 8px 0; border-radius: 5px; background: var(--papel-2); overflow: hidden; }
+  .tipo-riel span { display: block; height: 100%; border-radius: 5px; }
+  .tipo-num { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; font-size: .85rem; color: var(--gris); }
+  .tipo-num b { color: var(--tinta); font-variant-numeric: tabular-nums; }
+  .tipo-badge { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; padding: 2px 8px; border-radius: 999px;
+    font-size: .74rem; font-weight: 700; color: #fff; background: var(--c); white-space: nowrap; }
   .aviso-borrador { display: flex; align-items: center; gap: 12px; justify-content: space-between; margin-bottom: 16px; padding: 12px 14px; border-radius: 14px;
     background: linear-gradient(135deg, #0d3a40, #072226); border: 1.5px solid rgba(79,209,220,.55); color: #e8f4f5; animation: entrar-suave .35s ease; }
   .aviso-borrador b { display: block; color: #8ff0f7; }
@@ -743,7 +767,6 @@
     <div class="mosaico">
       <button class="modulo chat-opcion" type="button" data-ir="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg><strong>Chat<br>Equipo TACA</strong><em class="estado pend" id="estadoChat" hidden></em></button>
       <button class="modulo" type="button" data-ir="registro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg><strong>Nuevo registro</strong></button>
-      <button class="modulo solo-piloto" type="button" data-ir="horometro" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M10 2h4"/></svg><strong>Horómetro piloto</strong></button>
       <button class="modulo solo-piloto" type="button" data-ir="convertidor" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></svg><strong>Convertidor de flujos</strong></button>
       <button class="modulo solo-campo" type="button" data-ir="mezclas" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6L5 18a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 15h9"/></svg><strong>Mezclas TACA</strong></button>
       <button class="modulo solo-piloto-admin" type="button" data-ir="vuelos" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><strong>Dashboard vuelos drones</strong></button>
@@ -828,11 +851,28 @@
     <label class="campo"><span>Finca</span>
       <div class="auto"><input type="text" id="fFinca" class="mayus finca-auto" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false">
       <ul class="sugerencias" role="listbox" hidden></ul></div></label>
+    <div class="campo tipo-aplic solo-piloto" hidden>
+      <span class="campo-titulo">Tipo de aplicación</span>
+      <div class="chips" id="fTipo">
+        <button type="button" class="chip" aria-pressed="false" data-tipo="MADURANTE">Madurante</button>
+        <button type="button" class="chip" aria-pressed="false" data-tipo="PREMADURANTE">Premadurante</button>
+        <button type="button" class="chip" aria-pressed="false" data-tipo="BIOESTIMULANTE">Bioestimulante</button>
+        <button type="button" class="chip" aria-pressed="false" data-tipo="OTRA">Otra</button>
+      </div>
+      <input type="text" id="fTipoOtro" class="mayus" placeholder="Escriba el tipo de aplicación (ej. herbicida, foliar)" hidden style="margin-top:8px">
+    </div>
     <div class="fila2">
       <label class="campo"><span>Litros por ha trabajados</span><input type="text" id="fLitros" inputmode="decimal" placeholder="0.00"></label>
       <label class="campo"><span>Hectáreas aplicadas</span><input type="text" id="fHa" inputmode="decimal" placeholder="0.00"></label>
     </div>
     <div class="calculo"><span>Ha-Quetzales</span><span class="num" id="fQ">Q 0.00</span></div>
+    <div class="vuelos-reg solo-piloto" id="fHoroCampo" hidden>
+      <div class="vr-titulo"><span class="vr-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M10 2h4"/></svg></span>
+        <div><b>Horómetro piloto · esta finca</b><small>Lo que voló aquí con cada drone. Se guarda en su horómetro: ya no hay que llenarlo aparte.</small></div></div>
+      <div id="fLecturas"></div>
+      <div class="calculo vr-total" id="fHoroTotal" hidden></div>
+      <div class="ayuda">Las horas se escriben tal como salen en la plataforma DJI: los números después del punto son minutos (1.81 = 2 h 21 min). También acepta 2:21.</div>
+    </div>
     <label class="campo"><span>Observaciones <span class="opcional">(opcional)</span></span><textarea id="fObs"></textarea></label>
     <p class="error-txt" id="regError" role="alert"></p>
     <button class="btn negro" type="submit" id="btnSincronizar">Sincronizar datos</button>
@@ -1164,12 +1204,16 @@
     </div>
     <div class="grafica"><h2>Horas de vuelo por día</h2><div class="lienzo" style="height:230px"><canvas id="chGhDia"></canvas></div></div>
     <div class="dos-col">
+      <div class="grafica"><h2>Horas por finca</h2><p class="sub">Lo que voló en cada finca</p><div class="lienzo" id="cajaGhFinca"><canvas id="chGhFinca"></canvas></div></div>
+      <div class="grafica"><h2>Por tipo de aplicación</h2><p class="sub">Madurante, premadurante, bioestimulante y otras</p><div class="tipos-lista" id="ghTipos"></div></div>
+    </div>
+    <div class="dos-col">
       <div class="grafica"><h2>Horas por drone</h2><div class="lienzo" id="cajaGhDrone"><canvas id="chGhDrone"></canvas></div></div>
       <div class="grafica"><h2>Litros asperjados por drone</h2><div class="lienzo" id="cajaGhLitros"><canvas id="chGhLitros"></canvas></div></div>
     </div>
     <div class="grafica"><h2>Mis registros de horómetro</h2><p class="sub">Lo que voló cada día con cada drone</p>
       <div class="tabla-envoltura"><table>
-        <thead><tr><th>Fecha</th><th>Drone</th><th class="n">Vuelos</th><th class="n">Horas de vuelo</th><th class="n">Litros</th><th>Fincas</th></tr></thead>
+        <thead><tr><th>Fecha</th><th>Drone</th><th>Tipo</th><th class="n">Vuelos</th><th class="n">Horas de vuelo</th><th class="n">Litros</th><th>Fincas</th></tr></thead>
         <tbody id="ghTabla"></tbody></table></div></div>
   </div>
   <p class="vacio" id="ghVacio" hidden>No hay lecturas de horómetro en esas fechas.</p>
@@ -2268,6 +2312,61 @@ function reducirImagenVieja(file, max, calidad) {
   });
 }
 
+/* Tipo de aplicación (solo pilotos) */
+let tipoAplic = '';
+$('fTipo').querySelectorAll('[data-tipo]').forEach(b => b.onclick = () => {
+  tipoAplic = tipoAplic === b.dataset.tipo ? '' : b.dataset.tipo;
+  $('fTipo').querySelectorAll('[data-tipo]').forEach(x => x.setAttribute('aria-pressed', x.dataset.tipo === tipoAplic));
+  $('fTipoOtro').hidden = tipoAplic !== 'OTRA'; if (tipoAplic === 'OTRA') $('fTipoOtro').focus();
+});
+const leerTipoAplic = () => tipoAplic === 'OTRA' ? $('fTipoOtro').value.trim().toUpperCase() : tipoAplic;
+
+/* Horómetro dentro del registro: la misma lógica del Horómetro piloto (vuelos, horas DJI y litros por drone),
+   con los drones que eligió arriba. */
+let lecturasReg = {};
+function pintarLecturasReg() {
+  if (!esPiloto()) return;
+  const cont = $('fLecturas');
+  if (!seleccionDrones.size) { cont.innerHTML = '<p class="ayuda vr-vacio">Elija arriba el drone o drones que usó en esta finca.</p>'; totalHoroReg(); return; }
+  cont.innerHTML = [...seleccionDrones].map(n => {
+    const l = lecturasReg[n] || {};
+    return `<div class="param horo-drone" data-rdr="${esc(n)}"><b>${esc(n)}</b><div class="fila3">
+      <label><span>Vuelos</span><input type="text" inputmode="numeric" data-k="vuelos" value="${esc(l.vuelos || '')}" placeholder="0"></label>
+      <label><span>Horas DJI</span><input type="text" inputmode="decimal" data-k="horas" value="${esc(l.horas || '')}" placeholder="1.81"></label>
+      <label><span>Litros</span><input type="text" inputmode="decimal" data-k="litros" value="${esc(l.litros || '')}" placeholder="0"></label></div>
+      <div class="reloj" data-reloj hidden></div></div>`;
+  }).join('');
+  cont.querySelectorAll('.horo-drone').forEach(caja => {
+    const n = caja.dataset.rdr;
+    caja.querySelectorAll('input').forEach(inp => {
+      soloNumeros(inp, inp.dataset.k === 'vuelos' ? '' : '.:');
+      inp.addEventListener('input', () => { (lecturasReg[n] = lecturasReg[n] || {})[inp.dataset.k] = inp.value; totalHoroReg(); });
+    });
+  });
+  totalHoroReg();
+}
+function totalHoroReg() {
+  let v = 0, h = 0, l = 0, n = 0;
+  $('fLecturas').querySelectorAll('.horo-drone').forEach(caja => {
+    const x = lecturasReg[caja.dataset.rdr] || {}, hh = leerHorasDJI(x.horas), rl = caja.querySelector('[data-reloj]');
+    rl.hidden = hh == null;
+    if (hh != null) rl.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> ${horaReloj(hh)} de vuelo`;
+    v += n2(x.vuelos) || 0; h += hh || 0; l += n2(x.litros) || 0; n++;
+  });
+  const haN = parseFloat($('fHa').value) || 0;
+  $('fHoroTotal').hidden = !n || !h;
+  $('fHoroTotal').innerHTML = `<span>Total en esta finca${n > 1 ? ` (${n} drones)` : ''}</span><span class="num">${fmt2(v)} vuelos · ${horaReloj(h)} · ${fmt2(l)} L${h && haN ? ` · ${fmt2(haN / h)} ha/h` : ''}</span>`;
+}
+const _pintarParametros = pintarParametros;
+pintarParametros = function () { _pintarParametros(); pintarLecturasReg(); };
+const _prepararRegistro = prepararRegistro;
+prepararRegistro = function () {
+  lecturasReg = {}; tipoAplic = ''; $('fTipoOtro').hidden = true; $('fTipoOtro').value = '';
+  $('fTipo').querySelectorAll('[data-tipo]').forEach(x => x.setAttribute('aria-pressed', 'false'));
+  _prepararRegistro(); pintarLecturasReg();
+};
+$('fHa').addEventListener('input', totalHoroReg);
+
 $('formRegistro').onsubmit = async e => {
   e.preventDefault();
   const err = $('regError'); err.textContent = '';
@@ -2287,13 +2386,28 @@ $('formRegistro').onsubmit = async e => {
     return p;
   });
   if (parametros.some(p => CAMPOS_P.some(([k]) => p[k] === ''))) faltan.push('parámetros del drone');
+  // pilotos: tipo de aplicación y horómetro de esta finca (mismas validaciones del Horómetro piloto)
+  const piloto = esPiloto();
+  const dronesHoroReg = !piloto ? [] : [...seleccionDrones].map(n => {
+    const x = lecturasReg[n] || {}, hh = leerHorasDJI(x.horas);
+    if (n2(x.vuelos) == null) faltan.push('vuelos de ' + n);
+    if (hh == null) faltan.push('horas de ' + n);
+    if (n2(x.litros) == null) faltan.push('litros de ' + n);
+    return { drone: n, vuelos: n2(x.vuelos), horas: hh == null ? '' : aHM(hh), horasDJI: String(x.horas || '').trim(), litros: n2(x.litros) };
+  });
+  if (piloto && !leerTipoAplic()) faltan.push('tipo de aplicación');
   if (faltan.length) return faltaDato(err, faltan);
 
-  const guardado = await encolar({ accion: 'guardar', id: nuevoId(), fecha: leerFecha('fFecha'), usuario: sesion.usuario, token: sesion.token,
+  const idReg = nuevoId();
+  const guardado = await encolar({ accion: 'guardar', id: idReg, fecha: leerFecha('fFecha'), usuario: sesion.usuario, token: sesion.token,
     labor: $('fLabor').value, camion: $('fCamion').value, drones: [...seleccionDrones], parametros,
     finca: $('fFinca').value.trim().toUpperCase(), litros: parseFloat(litTxt).toFixed(2), hectareas: parseFloat(haTxt).toFixed(2),
-    supervisor: sup.supervisor, empresaSupervisor: sup.empresa, observaciones: $('fObs').value.trim() });
+    supervisor: sup.supervisor, empresaSupervisor: sup.empresa, observaciones: $('fObs').value.trim(),
+    tipoAplicacion: piloto ? leerTipoAplic() : '' });
   if (!guardado) return;
+  // el horómetro de esta finca va a la misma hoja HOROMETRO PILOTO, como si lo hubiera llenado aparte
+  if (piloto) await encolar({ accion: 'guardarHorometro', id: idReg + '-h', fecha: leerFecha('fFecha'), usuario: sesion.usuario, token: sesion.token,
+    drones: dronesHoroReg, fincas: [$('fFinca').value.trim().toUpperCase()], observaciones: $('fObs').value.trim(), tipoAplicacion: leerTipoAplic() });
   $('formRegistro').reset(); seleccionDrones.clear(); paramsManual = {}; pintarDrones(); pintarParametros();
   $('laborDesc').textContent = ''; $('fQ').textContent = 'Q 0.00';
   llenarSupervisores($('fSupervisor'));
@@ -2468,7 +2582,7 @@ function pintarHoroGeneral(hs) {
   const sum = k => hs.reduce((s, h) => s + (Number(h[k]) || 0), 0);
   $('ghV').textContent = fmt2(sum('vuelos')); $('ghH').textContent = horaReloj(sum('horas')); $('ghL').textContent = fmt2(sum('litros')) + ' L'; $('ghN').textContent = hs.length;
   $('ghTabla').innerHTML = hs.slice().sort((a, b) => b.fecha.localeCompare(a.fecha) || b.fila - a.fila).map(h => `<tr>
-    <td>${fechaLarga(h.fecha)}${sesion.admin ? `<br><small>${esc(h.usuario)}</small>` : ''}</td><td>${esc(h.drone)}</td>
+    <td>${fechaLarga(h.fecha)}${sesion.admin ? `<br><small>${esc(h.usuario)}</small>` : ''}</td><td>${esc(h.drone)}</td><td>${badgeTipo(h.tipo)}</td>
     <td class="n"><b>${fmt2(h.vuelos)}</b></td><td class="n"><b>${horaReloj(h.horas)}</b></td><td class="n"><b>${fmt2(h.litros)}</b></td>
     <td class="envolver">${esc(h.fincas)}</td></tr>`).join('');
   if (!window.Chart) return;
@@ -2480,6 +2594,21 @@ function pintarHoroGeneral(hs) {
       plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => fmt2(c.parsed.y) + ' h' } } } } });
   barrasHorizontales('chGhDrone', 'cajaGhDrone', suma('drone', 'horas').sort((a, b) => b[1] - a[1]), v => fmt2(v) + ' h', css('--serie1'));
   barrasHorizontales('chGhLitros', 'cajaGhLitros', suma('drone', 'litros').sort((a, b) => b[1] - a[1]), v => fmt2(v) + ' L', css('--serie2'));
+  barrasHorizontales('chGhFinca', 'cajaGhFinca', suma('fincas', 'horas').filter(x => x[0]).sort((a, b) => b[1] - a[1]), v => horaReloj(v), '#6f8cf0');
+  pintarTiposHoro(hs);
+}
+/* Resumen por tipo de aplicación (las lecturas viejas, de antes de unir el horómetro, salen como "Sin tipo") */
+const COLOR_TIPO = { MADURANTE: '#1aa3ad', PREMADURANTE: '#6f8cf0', BIOESTIMULANTE: '#3fb37f', 'SIN TIPO': '#8a9a9c' };
+const nombreTipo = t => t.charAt(0) + t.slice(1).toLowerCase();
+const badgeTipo = t => t ? `<span class="tipo-badge" style="--c:${COLOR_TIPO[t] || '#e0a030'}">${esc(nombreTipo(t))}</span>` : '<small>—</small>';
+function pintarTiposHoro(hs) {
+  const m = {};
+  hs.forEach(h => { const t = h.tipo || 'SIN TIPO', o = m[t] = m[t] || { h: 0, v: 0, l: 0, n: 0, f: new Set() }; o.h += Number(h.horas) || 0; o.v += Number(h.vuelos) || 0; o.l += Number(h.litros) || 0; o.n++; if (h.fincas) o.f.add(h.fincas); });
+  const max = Math.max(...Object.values(m).map(o => o.h), 0);
+  $('ghTipos').innerHTML = Object.entries(m).sort((a, b) => b[1].h - a[1].h).map(([t, o]) => `<div class="tipo-fila">
+    <div class="tipo-cab"><span class="tipo-pt" style="background:${COLOR_TIPO[t] || '#e0a030'}"></span><b>${esc(nombreTipo(t))}</b><small>${o.f.size} finca${o.f.size === 1 ? '' : 's'}</small></div>
+    <div class="tipo-riel"><span style="width:${max ? o.h / max * 100 : 0}%;background:${COLOR_TIPO[t] || '#e0a030'}"></span></div>
+    <div class="tipo-num"><span><b>${horaReloj(o.h)}</b></span><span><b>${fmt2(o.v)}</b> vuelos</span><span><b>${fmt2(o.l)}</b> L</span></div></div>`).join('');
 }
 $('gReintentar').onclick = () => cargarGeneral();
 /* Mensaje cuando no hay nada que mostrar: dice de quién y de qué fechas, o el error del servidor. */
